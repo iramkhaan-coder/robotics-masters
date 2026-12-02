@@ -1,3 +1,5 @@
+
+
 \# Robotics Master's Portfolio
 
 
@@ -14,37 +16,71 @@ My primary project is a \*\*2-Link Planar Robotic Arm Simulation\*\*, developed 
 
 
 
+\---
+
+
+
 \## Project Overview
 
 
 
-The 2-Link Robotic Arm project explores how a robotic manipulator can calculate its position, plan movement, analyse physical behaviour and follow desired joint positions using feedback control.
+The project explores the mathematical modelling, motion planning and control of a two-link robotic manipulator.
 
 
 
-\### Main Project Features
+The robotic arm consists of two links connected by revolute joints, allowing movement in a two-dimensional plane.
 
 
 
-\- Forward Kinematics
+\## Project Specifications
 
-\- Inverse Kinematics
 
-\- Interactive Target Tracking
 
-\- Cartesian Trajectory Planning
+| Parameter | Specification |
 
-\- Joint-Space Trajectory Planning
+|---|---|
 
-\- Motion Analysis
+| Robot Type | Planar Robotic Manipulator |
 
-\- Gravity Torque Analysis
+| Number of Links | 2 |
 
-\- Robot Dynamics Modelling
+| Degrees of Freedom | 2 |
 
-\- PID Position Control
+| Joint Type | Revolute |
 
-\- Integrated Animated Robot Simulation
+| Link 1 Length | 0.4 m |
+
+| Link 2 Length | 0.3 m |
+
+| Programming Language | Python |
+
+| Libraries | NumPy, Matplotlib |
+
+
+
+\## Implemented Features
+
+
+
+1\. Forward Kinematics
+
+2\. Inverse Kinematics
+
+3\. Interactive Target Tracking
+
+4\. Trajectory Planning
+
+5\. Joint-Space Trajectory Planning
+
+6\. Motion Analysis
+
+7\. Gravity Torque Calculation
+
+8\. Robot Dynamics Modelling
+
+9\. PID Position Control
+
+10\. Integrated Robotic Arm Simulation
 
 
 
@@ -52,21 +88,13 @@ The 2-Link Robotic Arm project explores how a robotic manipulator can calculate 
 
 
 
-| Technology | Purpose |
+\- Python 3
 
-|---|---|
+\- NumPy
 
-| Python | Programming and simulation |
+\- Matplotlib
 
-| NumPy | Mathematical calculations |
-
-| Matplotlib | Graphs and visualisation |
-
-| Matplotlib Animation | Animated robotic arm |
-
-| Git | Version control |
-
-| GitHub | Project management and documentation |
+\- Git and GitHub
 
 
 
@@ -80,37 +108,33 @@ robotics-masters/
 
 │
 
-├── notes/
-
 ├── projects/
 
-│   ├── 2-link-arm/
+│   └── 2-link-arm/
 
-│   │   ├── main.py
+│       ├── main.py
 
-│   │   ├── inverse\_kinematics.py
+│       ├── inverse\_kinematics.py
 
-│   │   ├── target\_tracking.py
+│       ├── target\_tracking.py
 
-│   │   ├── trajectory\_planning.py
+│       ├── trajectory\_planning.py
 
-│   │   ├── joint\_space\_trajectory.py
+│       ├── joint\_space\_trajectory.py
 
-│   │   ├── motion\_analysis.py
+│       ├── motion\_analysis.py
 
-│   │   ├── robot\_dynamics.py
+│       ├── robot\_dynamics.py
 
-│   │   ├── full\_robot\_dynamics.py
+│       ├── full\_robot\_dynamics.py
 
-│   │   ├── pid\_controller.py
+│       ├── pid\_controller.py
 
-│   │   └── complete\_robot\_simulation.py
-
-│   │
-
-│   └── computer-vision/
+│       └── complete\_robot\_simulation.py
 
 │
+
+├── notes/
 
 ├── research/
 
@@ -122,43 +146,9 @@ robotics-masters/
 
 ├── semester-3/
 
-│
-
-├── README.md
-
-├── LICENSE
-
-└── .gitignore
+└── README.md
 
 ```
-
-
-
-\## 2-Link Planar Robotic Arm
-
-
-
-The simulated robot consists of two rigid links connected by two rotational joints.
-
-
-
-| Parameter | Value |
-
-|---|---:|
-
-| Link 1 length | 0.4 metres in the integrated simulation |
-
-| Link 2 length | 0.3 metres in the integrated simulation |
-
-| Degrees of Freedom | 2 |
-
-| Joint type | Revolute |
-
-| Programming language | Python |
-
-
-
-\*\*Note:\*\* Some earlier standalone simulations use different link dimensions. The integrated simulation uses 0.4 m and 0.3 m.
 
 
 
@@ -166,7 +156,7 @@ The simulated robot consists of two rigid links connected by two rotational join
 
 
 
-\### 1. Forward Kinematics
+\### Forward Kinematics
 
 
 
@@ -174,107 +164,35 @@ Calculates the end-effector position from the joint angles.
 
 
 
-\\\[
+\### Inverse Kinematics
 
-x=L\_1\\cos(\\theta\_1)+L\_2\\cos(\\theta\_1+\\theta\_2)
 
-\\]
 
+Calculates the required joint angles to reach a desired target position.
 
 
-\\\[
 
-y=L\_1\\sin(\\theta\_1)+L\_2\\sin(\\theta\_1+\\theta\_2)
+\### Robot Dynamics
 
-\\]
 
 
+Studies the relationship between joint motion, forces and torques.
 
-\### 2. Inverse Kinematics
 
 
+\### PID Control
 
-Calculates the required joint angles for a given target position.
 
 
+Uses proportional, integral and derivative control to reduce joint position error.
 
-\\\[
 
-\\cos(\\theta\_2)=
 
-\\frac{x^2+y^2-L\_1^2-L\_2^2}{2L\_1L\_2}
+\## How to Run the Project
 
-\\]
 
 
-
-\### 3. Robot Dynamics
-
-
-
-The full dynamics model uses the equation:
-
-
-
-\\\[
-
-\\tau=M(q)\\ddot q+C(q,\\dot q)\\dot q+G(q)
-
-\\]
-
-
-
-Where:
-
-
-
-\- \\(M(q)\\): Inertia matrix
-
-\- \\(C(q,\\dot q)\\dot q\\): Coriolis and centrifugal effects
-
-\- \\(G(q)\\): Gravity vector
-
-\- \\(\\tau\\): Joint torque
-
-
-
-\### 4. PID Control
-
-
-
-The controller calculates the control input using proportional, integral and derivative terms.
-
-
-
-\\\[
-
-u(t)=K\_pe(t)+K\_i\\int e(t)\\,dt+K\_d\\frac{de(t)}{dt}
-
-\\]
-
-
-
-The current integrated simulation uses a simplified independent-joint motor model.
-
-
-
-\## Installation and Setup
-
-
-
-\### Requirements
-
-
-
-\- Python 3
-
-\- NumPy
-
-\- Matplotlib
-
-
-
-Install the dependencies:
+Install the required libraries:
 
 
 
@@ -283,10 +201,6 @@ Install the dependencies:
 py -m pip install numpy matplotlib
 
 ```
-
-
-
-\### Run the Integrated Simulation
 
 
 
@@ -302,7 +216,7 @@ cd projects/2-link-arm
 
 
 
-Run:
+Run the integrated simulation:
 
 
 
@@ -314,61 +228,17 @@ py complete\_robot\_simulation.py
 
 
 
-The simulation displays:
+\## Project Limitations
 
 
 
-\- Animated two-link robotic arm
+\- This is a software-based educational simulation.
 
-\- Desired and actual joint angles
+\- It does not currently control physical robotic hardware.
 
-\- PID tracking error
+\- The integrated simulation uses a simplified independent-joint motor model.
 
-\- Motor control torque
-
-
-
-\## Project Development Roadmap
-
-
-
-| Phase | Development |
-
-|---|---|
-
-| 1–6 | Kinematics, tracking and motion planning |
-
-| 7 | Gravity torque analysis |
-
-| 8 | Full robot dynamics model |
-
-| 9 | PID control system |
-
-| 10 | Integrated animated simulation |
-
-| 11 | Documentation and portfolio development |
-
-
-
-\## Current Model Limitations
-
-
-
-This project is an educational simulation and not a physical robot implementation.
-
-
-
-\- The integrated simulation uses a simplified independent-joint PID motor model.
-
-\- Full coupled robot dynamics have not yet been integrated into the PID simulation.
-
-\- Motor friction, actuator saturation and sensor noise are not fully modelled.
-
-\- No physical robotic hardware has been connected.
-
-
-
-These limitations provide opportunities for future development.
+\- The full dynamics model and PID controller are currently explored separately.
 
 
 
@@ -376,33 +246,13 @@ These limitations provide opportunities for future development.
 
 
 
-\- Integrate the full dynamics model with the PID controller.
+\- Integrate coupled robot dynamics with feedback control.
 
-\- Implement more advanced control methods.
+\- Explore advanced control algorithms.
 
-\- Improve interactive target selection.
+\- Implement collision detection.
 
-\- Add collision detection.
-
-\- Explore 3D robotic manipulator simulation.
-
-\- Investigate ROS 2 integration.
-
-
-
-\## Author
-
-
-
-\*\*Iram Khan\*\*
-
-
-
-Robotics Engineering | Python | Simulation | Kinematics | Dynamics | Control Systems
-
-
-
-GitHub: \[irammmkhan](https://github.com/irammmkhan)
+\- Explore ROS 2 and robotic hardware integration.
 
 
 
@@ -410,5 +260,11 @@ GitHub: \[irammmkhan](https://github.com/irammmkhan)
 
 
 
-\*This repository is an ongoing learning and engineering portfolio. Projects, experiments and documentation will continue to evolve as new robotics concepts are explored and implemented.\*
+\*\*Author:\*\* Iram Khan
+
+
+
+\*\*Field of Interest:\*\* Robotics Engineering, Artificial Intelligence and Autonomous Systems
+
+
 
