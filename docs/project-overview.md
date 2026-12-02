@@ -1,3 +1,5 @@
+
+
 \# 2-Link Planar Robotic Arm Simulation
 
 
@@ -10,7 +12,7 @@ This project focuses on the mathematical modelling, simulation and control of a 
 
 
 
-The robotic arm consists of two rigid links connected through revolute joints. The project uses Python to explore fundamental robotics concepts through numerical calculations and visual simulations.
+The robotic arm consists of two rigid links connected through revolute joints. Python is used to explore fundamental robotics concepts through numerical calculations and visual simulations.
 
 
 
@@ -26,17 +28,17 @@ The main objectives are:
 
 \- Calculate robotic arm end-effector positions.
 
-\- Implement target tracking.
+\- Implement interactive target tracking.
 
 \- Develop smooth joint-space and Cartesian trajectories.
 
 \- Study robotic motion and gravity torque.
 
-\- Explore rigid-body robot dynamics.
+\- Explore robot dynamics modelling.
 
 \- Implement a PID position controller.
 
-\- Develop an integrated animated robotic arm simulation.
+\- Develop an integrated robotic arm simulation.
 
 
 
@@ -48,19 +50,19 @@ The main objectives are:
 
 |---|---|
 
-| Robot type | Planar robotic manipulator |
+| Robot Type | Planar Manipulator |
 
-| Number of links | 2 |
+| Number of Links | 2 |
 
-| Degrees of freedom | 2 |
+| Degrees of Freedom | 2 |
 
-| Joint configuration | Revolute |
+| Joint Configuration | Revolute |
 
-| Link 1 length | 0.4 m in integrated simulation |
+| Link 1 Length | 0.4 m in integrated simulation |
 
-| Link 2 length | 0.3 m in integrated simulation |
+| Link 2 Length | 0.3 m in integrated simulation |
 
-| Programming language | Python |
+| Programming Language | Python |
 
 
 
@@ -82,7 +84,7 @@ The main objectives are:
 
 
 
-The project was developed incrementally through the following stages:
+The project was developed incrementally through these stages:
 
 
 
@@ -94,15 +96,17 @@ The project was developed incrementally through the following stages:
 
 4\. Trajectory planning.
 
-5\. Motion analysis.
+5\. Joint-space trajectory planning.
 
-6\. Gravity torque calculations.
+6\. Motion analysis.
 
-7\. Robot dynamics modelling.
+7\. Gravity torque calculations.
 
-8\. PID control.
+8\. Robot dynamics modelling.
 
-9\. Integrated robotic arm simulation.
+9\. PID position control.
+
+10\. Integrated robotic arm simulation.
 
 
 
@@ -110,11 +114,11 @@ The project was developed incrementally through the following stages:
 
 
 
-The project aims to demonstrate how mathematical modelling and control algorithms can be used to simulate a two-link robotic arm.
+The project demonstrates how mathematical modelling and control algorithms can be used to simulate a two-link robotic arm.
 
 
 
-The integrated simulation visualises the robotic arm movement, joint positions, tracking error and motor control torque.
+The integrated simulation visualises arm movement, desired and actual joint positions, tracking error and motor control torque.
 
 
 
@@ -122,7 +126,13 @@ The integrated simulation visualises the robotic arm movement, joint positions, 
 
 
 
-This is a software-based educational simulation. It does not currently control physical robotic hardware. The integrated animation uses a simplified independent-joint motor model rather than the complete coupled dynamics model.
+\- This is a software-based educational simulation.
+
+\- It does not currently control physical robotic hardware.
+
+\- The integrated animation uses a simplified independent-joint motor model.
+
+\- The full dynamics model and PID controller are explored separately.
 
 
 
@@ -130,7 +140,19 @@ This is a software-based educational simulation. It does not currently control p
 
 
 
-Possible improvements include integrating coupled dynamics with feedback control, collision detection, advanced control algorithms and ROS 2.
+Possible improvements include:
+
+
+
+\- Integrating coupled dynamics with feedback control.
+
+\- Exploring advanced control algorithms.
+
+\- Implementing collision detection.
+
+\- Learning ROS 2.
+
+\- Exploring physical robotic hardware.
 
 
 
