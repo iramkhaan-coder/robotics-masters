@@ -128,4 +128,14 @@ py complete_robot_simulation.py
 
 **Author:** Iram Khan
 
-**Field of Interest:** Robotics Engineering, Artificial Intelligence and Autonomous Systems
+**Field of Interest:** Robotics Engineering, Artificial Intelligence and Autonomous Systems 
+
+
+
+---
+
+## Simulation Preview
+
+The following dashboard shows the integrated 2-link robotic arm simulation, including live arm movement, joint angle tracking, PID tracking error and motor control torque.
+
+![Complete 2-Link Robotic Arm Simulation](screenshots/complete-robot-simulation.png)
